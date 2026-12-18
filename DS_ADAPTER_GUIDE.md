@@ -39,8 +39,15 @@ Highlight words (same colours everywhere): `current active visited done found mi
 Optional per-step counter shown in the stats bar: `tb.step(..., vars, { stat: { label: 'STACK SIZE', value: 2 } })`.
 
 ## Panel types
-`ARRAY STRING STACK QUEUE LINKED_LIST TREE GRAPH HASHMAP HEAP`. Exact fields for each are listed by
+`ARRAY STRING GRID STACK QUEUE LINKED_LIST TREE GRAPH HASHMAP HEAP`. Exact fields for each are listed by
 `GET /api/ds/catalog` and drawn live on `/ds-playground.html`.
+
+`GRID` panels use `cells: scalar[][]`, optional `marks: { "row,column": highlight }`, and optional
+`pointers: { name: [row, column] | null }` for rectangular grids.
+
+`GRAPH` panels also accept `pointers: { current: nodeId, next: nodeId }`. Each non-null pointer is
+drawn as a labeled arrow above its node; use these for the active node and the neighbor currently
+being examined. Directed edges keep their own arrowheads, and edge marks highlight the active edge.
 
 ## Endpoints
 | Call | Use |

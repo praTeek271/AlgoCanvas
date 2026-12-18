@@ -1,0 +1,27 @@
+{
+  "templateVersion": 1,
+  "id": "DS-14",
+  "order": 14,
+  "status": "READY",
+  "title": "Breadth-First Search on a Graph",
+  "category": "GRAPHS",
+  "difficulty": "MEDIUM",
+  "summary": "Visit each node reachable from a start node in breadth-first order using a queue.",
+  "input": {
+    "kind": "graph-object",
+    "default": "{\"nodes\":[\"A\",\"B\",\"C\",\"D\",\"E\",\"F\"],\"edges\":[{\"from\":\"A\",\"to\":\"B\"},{\"from\":\"A\",\"to\":\"C\"},{\"from\":\"B\",\"to\":\"D\"},{\"from\":\"B\",\"to\":\"E\"},{\"from\":\"C\",\"to\":\"E\"},{\"from\":\"E\",\"to\":\"F\"},{\"from\":\"D\",\"to\":\"A\"}],\"directed\":true,\"start\":\"A\"}",
+    "hint": "JSON object with nodes, directed edges, and a start node. Each edge has from and to IDs."
+  },
+  "visual": {
+    "adapter": "graph-bfs"
+  },
+  "code": {
+    "starter": "import java.util.*;\nclass Solution {\n  public List<String> bfs(Map<String, List<String>> graph, String start) {\n    List<String> order = new ArrayList<>();\n    Queue<String> queue = new ArrayDeque<>();\n    queue.offer(start);\n    while (!queue.isEmpty()) {\n      String node = queue.poll();\n      order.add(node);\n    }\n    return order;\n  }\n}",
+    "reference": "import java.util.*;\nclass Solution {\n  public List<String> bfs(Map<String, List<String>> graph, String start) {\n    List<String> order = new ArrayList<>();\n    Queue<String> queue = new ArrayDeque<>();\n    Set<String> visited = new HashSet<>();\n    queue.offer(start);\n    visited.add(start);\n    while (!queue.isEmpty()) {\n      String node = queue.poll();\n      order.add(node);\n      for (String neighbor : graph.getOrDefault(node, Collections.emptyList())) {\n        if (visited.add(neighbor)) queue.offer(neighbor);\n      }\n    }\n    return order;\n  }\n}"
+  },
+  "approach": {
+    "explanation": "A FIFO queue processes discovered nodes in layers. Mark each neighbor visited when enqueuing it; this prevents cycles and duplicate work while preserving shortest edge-count distance from the start.",
+    "time": "O(V + E)",
+    "space": "O(V)"
+  }
+}

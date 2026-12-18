@@ -8,6 +8,7 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '..');
 const knownStructureTypes = new Set(['ARRAY', 'BINARY_SEARCH', 'TREE', 'LINKED_LIST', 'TWO_POINTER_STRING', 'SLIDING_WINDOW_STRING']);
+const supportedTraceTypes = new Set([...knownStructureTypes, 'COMPOSITE']);
 
 function freePort() {
   return new Promise((resolve, reject) => {
@@ -58,6 +59,11 @@ async function main() {
     }
     const ready = problems.filter((problem) => problem.status === 'READY');
     if (!ready.length) throw new Error('No READY questions were found.');
+    if (ready.some((problem) => problem.mode === 'COMPOSITE')) {
+      const hasCompositeBranch = /structure\.type\s*===\s*['"]COMPOSITE['"]/.test(rendererSource);
+      const hasCompositeComponents = fs.existsSync(path.join(root, 'public', 'ds-components.js'));
+      if (!hasCompositeBranch || !hasCompositeComponents) throw new Error('No frontend composite renderer is registered for COMPOSITE questions.');
+    }
 
     for (const problem of ready) {
       const response = await fetch(`${baseUrl}/api/execute`, {
@@ -73,7 +79,7 @@ async function main() {
         if (!trace?.frames?.length || trace.totalSteps !== trace.frames.length) throw new Error(`${problem.id} returned an empty or inconsistent trace.`);
         for (const item of trace.frames) {
           const type = item.structureState?.type;
-          if (!knownStructureTypes.has(type)) throw new Error(`${problem.id} emitted unsupported structureState.type “${type}”.`);
+          if (!supportedTraceTypes.has(type)) throw new Error(`${problem.id} emitted unsupported structureState.type “${type}”.`);
         }
       }
       console.log(`PASS ${problem.id} ${problem.title}`);

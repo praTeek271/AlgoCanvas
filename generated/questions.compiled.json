@@ -1,6 +1,6 @@
 {
   "templateVersion": 1,
-  "compiledAt": "2026-10-29T11:53:46.055Z",
+  "compiledAt": "2026-12-18T23:02:27.249Z",
   "sourceDirectory": "questions",
   "questions": [
     {
@@ -32,25 +32,19 @@
       "title": "Two Sum",
       "category": "HASH TABLES",
       "difficulty": "EASY",
-      "status": "PLANNED",
-      "summary": "Track complements while scanning.",
+      "status": "READY",
+      "summary": "Find two indices whose values add to the target using one pass and a hash map.",
       "defaultInput": "{\"numbers\":[2,7,11,15],\"target\":9}",
       "inputHint": "JSON object: { numbers: number[], target: number }",
       "inputKind": "numbers-target",
-      "mode": "PLANNED",
-      "adapter": null,
-      "starterCode": "class Solution {\n  public int[] twoSum(int[] numbers, int target) {\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < numbers.length; i++) {\n      int complement = target - numbers[i];\n      if (seen.containsKey(complement)) return new int[] { seen.get(complement), i };\n      seen.put(numbers[i], i);\n    }\n    return new int[] {};\n  }\n}",
-      "referenceCode": "class Solution {\n  public int[] twoSum(int[] numbers, int target) {\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < numbers.length; i++) {\n      int complement = target - numbers[i];\n      if (seen.containsKey(complement)) return new int[] { seen.get(complement), i };\n      seen.put(numbers[i], i);\n    }\n    return new int[] {};\n  }\n}",
+      "mode": "COMPOSITE",
+      "adapter": "two-sum",
+      "starterCode": "import java.util.HashMap;\nimport java.util.Map;\nclass Solution {\n  public int[] twoSum(int[] numbers, int target) {\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < numbers.length; i++) {\n      if (seen.containsKey(numbers[i])) return new int[] { seen.get(numbers[i]), i };\n      seen.put(numbers[i], i);\n    }\n    return new int[] {};\n  }\n}",
+      "referenceCode": "import java.util.HashMap;\nimport java.util.Map;\nclass Solution {\n  public int[] twoSum(int[] numbers, int target) {\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < numbers.length; i++) {\n      int complement = target - numbers[i];\n      if (seen.containsKey(complement)) return new int[] { seen.get(complement), i };\n      seen.put(numbers[i], i);\n    }\n    return new int[] {};\n  }\n}",
       "approach": {
         "explanation": "Scan once, store each value with its index, and ask whether the current complement has already appeared.",
         "time": "O(n)",
         "space": "O(n)"
-      },
-      "visualBlueprint": {
-        "family": "ARRAY_HASH_MAP",
-        "renderer": "two-sum-array-map",
-        "representation": "Array scan with a live complement hash-map inspection card.",
-        "readiness": "PHASE_3"
       }
     },
     {
@@ -148,25 +142,19 @@
       "title": "Inorder Traversal",
       "category": "TREES",
       "difficulty": "EASY",
-      "status": "PLANNED",
-      "summary": "Visit left, node, right with call stack context.",
+      "status": "READY",
+      "summary": "Traverse a binary tree recursively, visiting the left subtree, node, then right subtree.",
       "defaultInput": "{\"tree\":[4,2,6,1,3,5,7]}",
       "inputHint": "JSON object: { tree: level-order number[] }",
       "inputKind": "level-order-tree",
-      "mode": "PLANNED",
-      "adapter": null,
-      "starterCode": "class Solution {\n  public List<Integer> inorderTraversal(TreeNode root) {\n    List<Integer> order = new ArrayList<>();\n    traverse(root, order);\n    return order;\n  }\n  private void traverse(TreeNode node, List<Integer> order) {\n    if (node == null) return;\n    traverse(node.left, order);\n    order.add(node.val);\n    traverse(node.right, order);\n  }\n}",
-      "referenceCode": "class Solution {\n  public List<Integer> inorderTraversal(TreeNode root) {\n    List<Integer> order = new ArrayList<>();\n    traverse(root, order);\n    return order;\n  }\n  private void traverse(TreeNode node, List<Integer> order) {\n    if (node == null) return;\n    traverse(node.left, order);\n    order.add(node.val);\n    traverse(node.right, order);\n  }\n}",
+      "mode": "COMPOSITE",
+      "adapter": "inorder-traversal",
+      "starterCode": "import java.util.ArrayList;\nimport java.util.List;\nclass Solution {\n  public List<Integer> inorderTraversal(TreeNode root) {\n    List<Integer> order = new ArrayList<>();\n    traverse(root, order);\n    return order;\n  }\n  private void traverse(TreeNode node, List<Integer> order) {\n    if (node == null) return;\n    order.add(node.val);\n    traverse(node.left, order);\n    traverse(node.right, order);\n  }\n}",
+      "referenceCode": "import java.util.ArrayList;\nimport java.util.List;\nclass Solution {\n  public List<Integer> inorderTraversal(TreeNode root) {\n    List<Integer> order = new ArrayList<>();\n    traverse(root, order);\n    return order;\n  }\n  private void traverse(TreeNode node, List<Integer> order) {\n    if (node == null) return;\n    traverse(node.left, order);\n    order.add(node.val);\n    traverse(node.right, order);\n  }\n}",
       "approach": {
         "explanation": "An inorder traversal visits every left subtree, then its node, then the right subtree.",
         "time": "O(n)",
         "space": "O(h)"
-      },
-      "visualBlueprint": {
-        "family": "TREE",
-        "renderer": "inorder-tree",
-        "representation": "Hierarchical binary tree with active node, traversal order, and call-stack panel.",
-        "readiness": "PHASE_3"
       }
     },
     {
@@ -193,58 +181,24 @@
     },
     {
       "templateVersion": 1,
-      "id": "DS-09",
-      "order": 9,
-      "title": "Number of Islands",
-      "category": "2D GRID",
-      "difficulty": "MEDIUM",
-      "status": "PLANNED",
-      "summary": "Flood fill connected land cells.",
-      "defaultInput": "{\"grid\":[[\"1\",\"1\",\"0\",\"0\"],[\"1\",\"0\",\"0\",\"1\"],[\"0\",\"0\",\"1\",\"1\"]]}",
-      "inputHint": "JSON object: { grid: string[][] }",
-      "inputKind": "binary-grid",
-      "mode": "PLANNED",
-      "adapter": null,
-      "starterCode": "class Solution {\n  public int numIslands(char[][] grid) {\n    int count = 0;\n    for (int row = 0; row < grid.length; row++) {\n      for (int col = 0; col < grid[0].length; col++) {\n        if (grid[row][col] == '1') {\n          flood(grid, row, col);\n          count++;\n        }\n      }\n    }\n    return count;\n  }\n  private void flood(char[][] grid, int row, int col) {\n    if (row < 0 || col < 0 || row == grid.length || col == grid[0].length || grid[row][col] != '1') return;\n    grid[row][col] = '0';\n    flood(grid, row + 1, col);\n    flood(grid, row - 1, col);\n    flood(grid, row, col + 1);\n    flood(grid, row, col - 1);\n  }\n}",
-      "referenceCode": "class Solution {\n  public int numIslands(char[][] grid) {\n    int count = 0;\n    for (int row = 0; row < grid.length; row++) {\n      for (int col = 0; col < grid[0].length; col++) {\n        if (grid[row][col] == '1') {\n          flood(grid, row, col);\n          count++;\n        }\n      }\n    }\n    return count;\n  }\n  private void flood(char[][] grid, int row, int col) {\n    if (row < 0 || col < 0 || row == grid.length || col == grid[0].length || grid[row][col] != '1') return;\n    grid[row][col] = '0';\n    flood(grid, row + 1, col);\n    flood(grid, row - 1, col);\n    flood(grid, row, col + 1);\n    flood(grid, row, col - 1);\n  }\n}",
-      "approach": {
-        "explanation": "Each unvisited land cell starts a flood fill that marks one entire island before the scan continues.",
-        "time": "O(m × n)",
-        "space": "O(m × n)"
-      },
-      "visualBlueprint": {
-        "family": "GRID_GRAPH",
-        "renderer": "number-of-islands-grid",
-        "representation": "2D land/water grid with visited cells, flood-fill frontier, and island count.",
-        "readiness": "PHASE_3"
-      }
-    },
-    {
-      "templateVersion": 1,
       "id": "DS-10",
       "order": 10,
       "title": "Climbing Stairs",
       "category": "DYNAMIC PROGRAMMING",
       "difficulty": "EASY",
-      "status": "PLANNED",
-      "summary": "Build a compact recurrence table.",
+      "status": "READY",
+      "summary": "Count ways to reach step n by adding the ways to reach the previous two steps.",
       "defaultInput": "{\"n\":5}",
       "inputHint": "JSON object: { n: positive integer }",
       "inputKind": "positive-integer",
-      "mode": "PLANNED",
-      "adapter": null,
-      "starterCode": "class Solution {\n  public int climbStairs(int n) {\n    if (n <= 2) return n;\n    int prev2 = 1, prev1 = 2;\n    for (int step = 3; step <= n; step++) {\n      int current = prev1 + prev2;\n      prev2 = prev1;\n      prev1 = current;\n    }\n    return prev1;\n  }\n}",
+      "mode": "COMPOSITE",
+      "adapter": "climbing-stairs",
+      "starterCode": "class Solution {\n  public int climbStairs(int n) {\n    if (n <= 2) return n;\n    int prev2 = 1, prev1 = 2;\n    for (int step = 3; step <= n; step++) {\n      int current = prev1 + prev2;\n      prev2 = current;\n      prev1 = current;\n    }\n    return prev1;\n  }\n}",
       "referenceCode": "class Solution {\n  public int climbStairs(int n) {\n    if (n <= 2) return n;\n    int prev2 = 1, prev1 = 2;\n    for (int step = 3; step <= n; step++) {\n      int current = prev1 + prev2;\n      prev2 = prev1;\n      prev1 = current;\n    }\n    return prev1;\n  }\n}",
       "approach": {
         "explanation": "The number of ways to reach each step is the sum of the previous two counts, so only two rolling values are needed.",
         "time": "O(n)",
         "space": "O(1)"
-      },
-      "visualBlueprint": {
-        "family": "DP_TABLE",
-        "renderer": "climbing-stairs-dp",
-        "representation": "One-dimensional recurrence table plus optional recursion-tree view.",
-        "readiness": "PHASE_3"
       }
     },
     {
@@ -312,15 +266,119 @@
         "time": "O(n)",
         "space": "O(n)"
       }
+    },
+    {
+      "templateVersion": 1,
+      "id": "DS-14",
+      "order": 14,
+      "title": "Breadth-First Search on a Graph",
+      "category": "GRAPHS",
+      "difficulty": "MEDIUM",
+      "status": "READY",
+      "summary": "Visit each node reachable from a start node in breadth-first order using a queue.",
+      "defaultInput": "{\"nodes\":[\"A\",\"B\",\"C\",\"D\",\"E\",\"F\"],\"edges\":[{\"from\":\"A\",\"to\":\"B\"},{\"from\":\"A\",\"to\":\"C\"},{\"from\":\"B\",\"to\":\"D\"},{\"from\":\"B\",\"to\":\"E\"},{\"from\":\"C\",\"to\":\"E\"},{\"from\":\"E\",\"to\":\"F\"},{\"from\":\"D\",\"to\":\"A\"}],\"directed\":true,\"start\":\"A\"}",
+      "inputHint": "JSON object with nodes, directed edges, and a start node. Each edge has from and to IDs.",
+      "inputKind": "graph-object",
+      "mode": "COMPOSITE",
+      "adapter": "graph-bfs",
+      "starterCode": "import java.util.*;\nclass Solution {\n  public List<String> bfs(Map<String, List<String>> graph, String start) {\n    List<String> order = new ArrayList<>();\n    Queue<String> queue = new ArrayDeque<>();\n    queue.offer(start);\n    while (!queue.isEmpty()) {\n      String node = queue.poll();\n      order.add(node);\n    }\n    return order;\n  }\n}",
+      "referenceCode": "import java.util.*;\nclass Solution {\n  public List<String> bfs(Map<String, List<String>> graph, String start) {\n    List<String> order = new ArrayList<>();\n    Queue<String> queue = new ArrayDeque<>();\n    Set<String> visited = new HashSet<>();\n    queue.offer(start);\n    visited.add(start);\n    while (!queue.isEmpty()) {\n      String node = queue.poll();\n      order.add(node);\n      for (String neighbor : graph.getOrDefault(node, Collections.emptyList())) {\n        if (visited.add(neighbor)) queue.offer(neighbor);\n      }\n    }\n    return order;\n  }\n}",
+      "approach": {
+        "explanation": "A FIFO queue processes discovered nodes in layers. Mark each neighbor visited when enqueuing it; this prevents cycles and duplicate work while preserving shortest edge-count distance from the start.",
+        "time": "O(V + E)",
+        "space": "O(V)"
+      }
+    },
+    {
+      "templateVersion": 1,
+      "id": "DS-15",
+      "order": 15,
+      "title": "Dijkstra's Shortest Path",
+      "category": "GRAPHS",
+      "difficulty": "MEDIUM",
+      "status": "READY",
+      "summary": "Find the minimum total edge weight from a start node to a target in a non-negative weighted graph.",
+      "defaultInput": "{\"nodes\":[\"A\",\"B\",\"C\",\"D\",\"E\",\"F\"],\"edges\":[{\"from\":\"A\",\"to\":\"B\",\"weight\":4},{\"from\":\"A\",\"to\":\"C\",\"weight\":1},{\"from\":\"C\",\"to\":\"B\",\"weight\":2},{\"from\":\"B\",\"to\":\"D\",\"weight\":1},{\"from\":\"C\",\"to\":\"D\",\"weight\":5},{\"from\":\"D\",\"to\":\"E\",\"weight\":2},{\"from\":\"E\",\"to\":\"F\",\"weight\":1},{\"from\":\"B\",\"to\":\"F\",\"weight\":12}],\"directed\":true,\"start\":\"A\",\"target\":\"F\"}",
+      "inputHint": "JSON object with nodes, weighted edges, start, and target. Edge weights must be non-negative.",
+      "inputKind": "graph-object",
+      "mode": "COMPOSITE",
+      "adapter": "graph-dijkstra",
+      "starterCode": "import java.util.*;\nclass Solution {\n  public int shortestPath(Map<String, List<Edge>> graph, List<String> nodes, String start, String target) {\n    Map<String, Integer> distance = new HashMap<>();\n    return -1;\n  }\n}\nclass Edge { String to; int weight; }",
+      "referenceCode": "import java.util.*;\nclass Solution {\n  public int shortestPath(Map<String, List<Edge>> graph, List<String> nodes, String start, String target) {\n    Map<String, Integer> distance = new HashMap<>();\n    Set<String> settled = new HashSet<>();\n    for (String node : nodes) distance.put(node, Integer.MAX_VALUE);\n    distance.put(start, 0);\n    while (true) {\n      String current = null;\n      int best = Integer.MAX_VALUE;\n      for (String node : nodes) {\n        if (!settled.contains(node) && distance.get(node) < best) { current = node; best = distance.get(node); }\n      }\n      if (current == null) break;\n      settled.add(current);\n      for (Edge edge : graph.getOrDefault(current, Collections.emptyList())) {\n        int candidate = best + edge.weight;\n        if (candidate < distance.get(edge.to)) distance.put(edge.to, candidate);\n      }\n    }\n    return distance.get(target) == Integer.MAX_VALUE ? -1 : distance.get(target);\n  }\n}\nclass Edge { String to; int weight; }",
+      "approach": {
+        "explanation": "Repeatedly settle the unvisited node with the smallest known distance. For each outgoing edge, relax the neighbor when going through the current node gives a cheaper route. Non-negative weights ensure a settled distance can no longer improve. This version scans all nodes to select the minimum, making its complexity O(V^2 + E).",
+        "time": "O(V^2 + E)",
+        "space": "O(V)"
+      }
+    },
+    {
+      "templateVersion": 1,
+      "id": "DS-16",
+      "order": 16,
+      "title": "Rotate Array by K",
+      "category": "ARRAYS",
+      "difficulty": "MEDIUM",
+      "status": "READY",
+      "summary": "Rotate an array to the right in-place using three reversals.",
+      "defaultInput": "{\"nums\":[1,2,3,4,5,6,7],\"k\":3}",
+      "inputHint": "JSON object: { nums: integer[], k: non-negative integer }. Rotation is to the right.",
+      "inputKind": "array-k",
+      "mode": "COMPOSITE",
+      "adapter": "rotate-array-k",
+      "starterCode": "class Solution {\n  public void rotate(int[] nums, int k) {\n    k %= nums.length;\n    reverse(nums, 0, k - 1);\n    reverse(nums, k, nums.length - 1);\n    reverse(nums, 0, nums.length - 1);\n  }\n  private void reverse(int[] nums, int left, int right) {\n    while (left < right) {\n      int temp = nums[left]; nums[left] = nums[right]; nums[right] = temp;\n      left++; right--;\n    }\n  }\n}",
+      "referenceCode": "class Solution {\n  public void rotate(int[] nums, int k) {\n    k %= nums.length;\n    reverse(nums, 0, nums.length - 1);\n    reverse(nums, 0, k - 1);\n    reverse(nums, k, nums.length - 1);\n  }\n  private void reverse(int[] nums, int left, int right) {\n    while (left < right) {\n      int temp = nums[left]; nums[left] = nums[right]; nums[right] = temp;\n      left++; right--;\n    }\n  }\n}",
+      "approach": {
+        "explanation": "Normalize k by the array length, reverse the whole array, then reverse the first k values and the remaining suffix. The three reversals produce a right rotation in-place.",
+        "time": "O(n)",
+        "space": "O(1)"
+      }
     }
   ],
-  "unavailableQuestions": [],
-  "diagnostics": [],
+  "unavailableQuestions": [
+    {
+      "templateVersion": 1,
+      "id": "DS-09",
+      "order": 9,
+      "title": "Number of Islands",
+      "category": "2D GRID",
+      "difficulty": "MEDIUM",
+      "status": "UNAVAILABLE",
+      "summary": "This question template did not compile and is disabled.",
+      "defaultInput": "",
+      "inputHint": "",
+      "inputKind": "unavailable",
+      "mode": "UNAVAILABLE",
+      "adapter": null,
+      "starterCode": "",
+      "referenceCode": "",
+      "approach": {
+        "explanation": "",
+        "time": "—",
+        "space": "—"
+      },
+      "disabledReason": "visual.adapter “number-of-islands” is not registered.",
+      "sourceFile": "ds-09.question.json"
+    }
+  ],
+  "diagnostics": [
+    {
+      "level": "error",
+      "file": "number-of-islands.js",
+      "code": "ADAPTER_STRUCTURES",
+      "message": "\"structures\" must list known types: ARRAY, STRING, STACK, QUEUE, LINKED_LIST, TREE, GRAPH, HASHMAP, HEAP."
+    },
+    {
+      "level": "error",
+      "file": "ds-09.question.json",
+      "code": "UNKNOWN_ADAPTER",
+      "message": "visual.adapter “number-of-islands” is not registered."
+    }
+  ],
   "summary": {
-    "discovered": 13,
-    "loaded": 13,
-    "skipped": 0,
-    "unavailableVisible": 0,
+    "discovered": 16,
+    "loaded": 15,
+    "skipped": 1,
+    "unavailableVisible": 1,
     "usingLastKnownGood": false
   }
 }

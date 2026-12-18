@@ -24,6 +24,17 @@
     }).join('');
     return `<div class="ds-cells">${body || '<em class="ds-empty">empty</em>'}</div>`;
   }
+  function grid(panel) {
+    const cells = panel.cells || []; const columns = Math.max(0, ...cells.map((row) => row.length)); const pointersAt = {};
+    entries(panel.pointers).forEach(([name, position]) => {
+      if (Array.isArray(position) && position.length === 2) { const key = `${position[0]},${position[1]}`; (pointersAt[key] = pointersAt[key] || []).push(name); }
+    });
+    const body = cells.flatMap((row, r) => row.map((value, c) => {
+      const key = `${r},${c}`;
+      return `<div class="ds-grid-cell-wrap"><div class="ds-ptrs">${(pointersAt[key] || []).map(esc).join(' · ')}</div><div class="ds-grid-cell${hl((panel.marks || {})[key])}" role="gridcell"><b>${show(value)}</b></div></div>`;
+    })).join('');
+    return `<div class="ds-grid" role="grid" aria-label="grid" style="--ds-grid-columns:${columns}">${body || '<em class="ds-empty">empty grid</em>'}</div>`;
+  }
 
   /* ---------- STACK / QUEUE ---------- */
   const itemOf = (item) => (item !== null && typeof item === 'object' ? item : { value: item });
@@ -110,7 +121,13 @@
       const weight = edge.weight !== undefined && edge.weight !== null ? `<text class="ds-gweight" x="${(a.x + b.x) / 2}" y="${(a.y + b.y) / 2 - 5}" text-anchor="middle">${esc(edge.weight)}</text>` : '';
       return `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>${arrow}${weight}`;
     }).join('');
-    const circles = nodes.map((node) => { const p = place.get(node.id); return `<g class="ds-svg-node${hl(node.mark)}" transform="translate(${p.x} ${p.y})"><circle r="${R}"/><text class="ds-svg-text" text-anchor="middle" dy="5">${esc(node.label !== undefined ? node.label : node.id)}</text></g>`; }).join('');
+    const pointersAt = {};
+    entries(panel.pointers).forEach(([name, id]) => { if (place.has(id)) (pointersAt[id] = pointersAt[id] || []).push(name); });
+    const circles = nodes.map((node) => {
+      const p = place.get(node.id); const pointers = pointersAt[node.id] || [];
+      const pointer = pointers.length ? `<text class="ds-gptr" text-anchor="middle" y="${-R - 12}">${pointers.map(esc).join(' · ')}</text><path class="ds-gptr-arrow" d="M 0 -29 L 0 -22 M -3 -25 L 0 -22 L 3 -25"/>` : '';
+      return `<g class="ds-svg-node${hl(node.mark)}" transform="translate(${p.x} ${p.y})"><circle r="${R}"/><text class="ds-svg-text" text-anchor="middle" dy="5">${esc(node.label !== undefined ? node.label : node.id)}</text>${pointer}</g>`;
+    }).join('');
     return `<div class="ds-svg-wrap"><svg class="ds-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="graph">${edges}${circles}</svg></div>`;
   }
 
@@ -120,8 +137,8 @@
     return `<table class="ds-map"><thead><tr><th>key</th><th>value</th></tr></thead><tbody>${rows || '<tr><td colspan="2" class="ds-empty">empty</td></tr>'}</tbody></table>`;
   }
 
-  const RENDERERS = { ARRAY: cells, STRING: cells, STACK: stack, QUEUE: queue, LINKED_LIST: linkedList, TREE: tree, GRAPH: graph, HASHMAP: hashmap, HEAP: heap };
-  const TITLES = { ARRAY: 'Array', STRING: 'String', STACK: 'Stack', QUEUE: 'Queue', LINKED_LIST: 'Linked list', TREE: 'Tree', GRAPH: 'Graph', HASHMAP: 'Hash map', HEAP: 'Heap' };
+  const RENDERERS = { ARRAY: cells, STRING: cells, GRID: grid, STACK: stack, QUEUE: queue, LINKED_LIST: linkedList, TREE: tree, GRAPH: graph, HASHMAP: hashmap, HEAP: heap };
+  const TITLES = { ARRAY: 'Array', STRING: 'String', GRID: 'Grid', STACK: 'Stack', QUEUE: 'Queue', LINKED_LIST: 'Linked list', TREE: 'Tree', GRAPH: 'Graph', HASHMAP: 'Hash map', HEAP: 'Heap' };
 
   function panelMarkup(panel) {
     const draw = RENDERERS[panel && panel.type];

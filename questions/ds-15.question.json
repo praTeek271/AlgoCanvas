@@ -1,0 +1,27 @@
+{
+  "templateVersion": 1,
+  "id": "DS-15",
+  "order": 15,
+  "status": "READY",
+  "title": "Dijkstra's Shortest Path",
+  "category": "GRAPHS",
+  "difficulty": "MEDIUM",
+  "summary": "Find the minimum total edge weight from a start node to a target in a non-negative weighted graph.",
+  "input": {
+    "kind": "graph-object",
+    "default": "{\"nodes\":[\"A\",\"B\",\"C\",\"D\",\"E\",\"F\"],\"edges\":[{\"from\":\"A\",\"to\":\"B\",\"weight\":4},{\"from\":\"A\",\"to\":\"C\",\"weight\":1},{\"from\":\"C\",\"to\":\"B\",\"weight\":2},{\"from\":\"B\",\"to\":\"D\",\"weight\":1},{\"from\":\"C\",\"to\":\"D\",\"weight\":5},{\"from\":\"D\",\"to\":\"E\",\"weight\":2},{\"from\":\"E\",\"to\":\"F\",\"weight\":1},{\"from\":\"B\",\"to\":\"F\",\"weight\":12}],\"directed\":true,\"start\":\"A\",\"target\":\"F\"}",
+    "hint": "JSON object with nodes, weighted edges, start, and target. Edge weights must be non-negative."
+  },
+  "visual": {
+    "adapter": "graph-dijkstra"
+  },
+  "code": {
+    "starter": "import java.util.*;\nclass Solution {\n  public int shortestPath(Map<String, List<Edge>> graph, List<String> nodes, String start, String target) {\n    Map<String, Integer> distance = new HashMap<>();\n    return -1;\n  }\n}\nclass Edge { String to; int weight; }",
+    "reference": "import java.util.*;\nclass Solution {\n  public int shortestPath(Map<String, List<Edge>> graph, List<String> nodes, String start, String target) {\n    Map<String, Integer> distance = new HashMap<>();\n    Set<String> settled = new HashSet<>();\n    for (String node : nodes) distance.put(node, Integer.MAX_VALUE);\n    distance.put(start, 0);\n    while (true) {\n      String current = null;\n      int best = Integer.MAX_VALUE;\n      for (String node : nodes) {\n        if (!settled.contains(node) && distance.get(node) < best) { current = node; best = distance.get(node); }\n      }\n      if (current == null) break;\n      settled.add(current);\n      for (Edge edge : graph.getOrDefault(current, Collections.emptyList())) {\n        int candidate = best + edge.weight;\n        if (candidate < distance.get(edge.to)) distance.put(edge.to, candidate);\n      }\n    }\n    return distance.get(target) == Integer.MAX_VALUE ? -1 : distance.get(target);\n  }\n}\nclass Edge { String to; int weight; }"
+  },
+  "approach": {
+    "explanation": "Repeatedly settle the unvisited node with the smallest known distance. For each outgoing edge, relax the neighbor when going through the current node gives a cheaper route. Non-negative weights ensure a settled distance can no longer improve. This version scans all nodes to select the minimum, making its complexity O(V^2 + E).",
+    "time": "O(V^2 + E)",
+    "space": "O(V)"
+  }
+}

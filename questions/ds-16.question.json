@@ -1,0 +1,27 @@
+{
+  "templateVersion": 1,
+  "id": "DS-16",
+  "order": 16,
+  "status": "READY",
+  "title": "Rotate Array by K",
+  "category": "ARRAYS",
+  "difficulty": "MEDIUM",
+  "summary": "Rotate an array to the right in-place using three reversals.",
+  "input": {
+    "kind": "array-k",
+    "default": "{\"nums\":[1,2,3,4,5,6,7],\"k\":3}",
+    "hint": "JSON object: { nums: integer[], k: non-negative integer }. Rotation is to the right."
+  },
+  "visual": {
+    "adapter": "rotate-array-k"
+  },
+  "code": {
+    "starter": "class Solution {\n  public void rotate(int[] nums, int k) {\n    k %= nums.length;\n    reverse(nums, 0, k - 1);\n    reverse(nums, k, nums.length - 1);\n    reverse(nums, 0, nums.length - 1);\n  }\n  private void reverse(int[] nums, int left, int right) {\n    while (left < right) {\n      int temp = nums[left]; nums[left] = nums[right]; nums[right] = temp;\n      left++; right--;\n    }\n  }\n}",
+    "reference": "class Solution {\n  public void rotate(int[] nums, int k) {\n    k %= nums.length;\n    reverse(nums, 0, nums.length - 1);\n    reverse(nums, 0, k - 1);\n    reverse(nums, k, nums.length - 1);\n  }\n  private void reverse(int[] nums, int left, int right) {\n    while (left < right) {\n      int temp = nums[left]; nums[left] = nums[right]; nums[right] = temp;\n      left++; right--;\n    }\n  }\n}"
+  },
+  "approach": {
+    "explanation": "Normalize k by the array length, reverse the whole array, then reverse the first k values and the remaining suffix. The three reversals produce a right rotation in-place.",
+    "time": "O(n)",
+    "space": "O(1)"
+  }
+}

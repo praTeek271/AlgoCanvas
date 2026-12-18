@@ -50,13 +50,30 @@ Copy an existing ready template and edit it. A ready template needs a registered
 | `longest-substring` | `text-object` | `SLIDING_WINDOW_STRING` |
 | `reverse-linked-list` | `integer-array` | `LINKED_LIST` |
 
-A lesson only runs when its source says `"status": "READY"`, `visual.adapter` names an adapter registered in `lib/question-registry.js`, its input kind matches that adapter, and the server/UI can produce and display the trace. Setting `status` to READY or documenting a `visual.family` alone does not create an executable renderer. A complete-looking `PLANNED` module is compiled as curriculum metadata but intentionally stays disabled.
+A lesson only runs when its source says `"status": "READY"`, `visual.adapter` names a built-in adapter or a valid adapter discovered under `adapters/`, its input kind matches that adapter, and the server/UI can produce and display the trace. Setting `status` to READY or documenting a `visual.family` alone does not create an executable renderer. A complete-looking `PLANNED` module is compiled as curriculum metadata but intentionally stays disabled.
+
+Generic lesson adapters are loaded from `adapters/*.js` and compose the shared panels:
+
+| Adapter | Input kind | Panels |
+|---|---|---|
+| `two-sum` | `numbers-target` | `ARRAY` + `HASHMAP` |
+| `inorder-traversal` | `level-order-tree` | `TREE` + `STACK` |
+| `number-of-islands` | `binary-grid` | `GRID` + `QUEUE` |
+| `climbing-stairs` | `positive-integer` | `ARRAY` |
+| `rotate-array-k` | `array-k` | `ARRAY` |
+| `valid-parentheses` | `text-object` | `STRING` + `STACK` |
+| `graph-bfs` | `graph-object` | `GRAPH` + `QUEUE` |
+| `graph-dijkstra` | `graph-object` | `GRAPH` + `HASHMAP` |
 
 ### Tree traversal input
 
 The `tree-traversal` adapter accepts `{"tree":[1,2,3,4,5,null,6],"strategy":"BFS"}`. The `tree` array is level order (`null` marks a missing child); `strategy` is `BFS` or `DFS`. It emits a `TREE` frame with actual parent/child edges, current and visited nodes, frontier, and traversal order. The UI renders a tree and exposes queue-based BFS and stack-based DFS tabs.
 
 The `bst-insert` adapter accepts `{"tree":[8,3,10,1,6,null,14],"e":5}`. It validates the starting BST, traces comparisons and the insertion path, animates the new node, and reports the resulting height `h` (counted in levels; empty tree = 0). Duplicate values are a no-op.
+
+### Graph adapters
+
+`graph-bfs` accepts a graph with `nodes`, `edges`, `directed`, and `start`; it shows the graph, FIFO frontier, and `current`/`next` node arrows. `graph-dijkstra` accepts the same graph shape with non-negative edge `weight`s plus `start` and `target`; it shows distance updates and the current relaxation edge. The new runnable examples are DS-14 and DS-15.
 
 ## Planned question blueprints
 
@@ -71,7 +88,7 @@ A `PLANNED` module may already contain its full `input`, `visual`, `code`, and `
 }
 ```
 
-Use blueprints for lessons whose visual adapter is still outstanding—for example, inorder traversal call-stack details, Number of Islands grid traversal, or DP tables. The BFS/DFS binary-tree lesson now has a working adapter and should use `status: "READY"` with `visual.adapter: "tree-traversal"` instead.
+Use blueprints for lessons whose visual adapter is still outstanding, such as future DP or graph visualizations. Inorder Traversal and Number of Islands now have runnable generic adapters. The BFS/DFS binary-tree lesson also has a working adapter and uses `status: "READY"` with `visual.adapter: "tree-traversal"`.
 
 ## Compile and validation behavior
 
